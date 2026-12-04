@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title>Sorpresa AR</title>
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+    <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar-nft.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.2.0/dist/aframe-extras.min.js"></script>
+  </head>
+
+  <body style="margin: 0; overflow: hidden;">
+    <a-scene
+      vr-mode-ui="enabled: false"
+      arjs="sourceType: webcam; videoTexture: true; debugUIEnabled: false;"
+      renderer="antialias: true; alpha: true"
+    >
+      <a-camera gps-camera rotation-reader></a-camera>
+
+      <!-- REEMPLAZA LATITUD Y LONGITUD ABAJO -->
+      <a-entity
+        gltf-model="./sorpresa.glb"
+        gps-entity-place="latitude: -12.067250; longitude: -77.018500;"
+        scale="1 1 1"
+        position="0 0 0"
+        animation-mixer
+        animation="property: rotation; to: 0 360 0; loop: true; dur: 12000; easing: linear"
+      ></a-entity>
+    </a-scene>
+  </body>
+</html>
